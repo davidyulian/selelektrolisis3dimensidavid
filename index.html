@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mockup Materi Interaktif: Sel Elektrolisis</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f4f8;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden; /* Sesuai panduan lomba: tanpa scrolling luar */
+        }
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+        header h1 {
+            font-size: 24px;
+        }
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .meta-info {
+            text-align: right;
+        }
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        .sidebar {
+            width: 350px;
+            background-color: white;
+            border-right: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            z-index: 5;
+        }
+        .nav-tabs {
+            display: flex;
+            flex-direction: column;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .nav-btn {
+            padding: 15px 20px;
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 15px;
+            font-weight: 600;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        .nav-btn:hover {
+            background-color: #f5f8ff;
+            color: #2a5298;
+        }
+        .nav-btn.active {
+            background-color: #eaf0fa;
+            color: #1e3c72;
+            border-left-color: #1e3c72;
+        }
+        .tab-content {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .view-container {
+            flex: 1;
+            background-color: #1a1a1a;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .view-header {
+            background-color: #2c2c2c;
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .iframe-wrapper {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 20px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 5px;
+        }
+        p, li {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 12px;
+        }
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        .quiz-option {
+            display: block;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 14px;
+        }
+        .quiz-option:hover {
+            background-color: #f0f4f8;
+        }
+        .quiz-option input {
+            margin-right: 10px;
+        }
+        .btn-check {
+            background-color: #1e3c72;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            width: 100%;
+            font-size: 14px;
+        }
+        .btn-check:hover {
+            background-color: #2a5298;
+        }
+        .feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+            font-size: 14px;
+        }
+        .feedback.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .feedback.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .formula {
+            background-color: #f1f3f5;
+            padding: 8px 12px;
+            border-left: 3px solid #1e3c72;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            margin: 10px 0;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>Sel Elektrolisis (CuCl₂)</h1>
+            <p>Alat Peraga Ajar Digital Interaktif Berbasis 3D/AR</p>
+        </div>
+        <div class="meta-info">
+            <p><strong>Fase / Kelas:</strong> F / XII SMA</p>
+            <p><strong>Penyusun:</strong> Tim Pembelajaran Kimia Inovatif</p>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="nav-tabs">
+                <button class="nav-btn active" onclick="openTab(event, 'tujuan')">🎯 Tujuan & Pendahuluan</button>
+                <button class="nav-btn" onclick="openTab(event, 'teori')">📚 Teori Dasar Redoks</button>
+                <button class="nav-btn" onclick="openTab(event, 'prosedur')">🧪 Prosedur Simulasi</button>
+                <button class="nav-btn" onclick="openTab(event, 'evaluasi')">📝 Evaluasi Soal</button>
+            </div>
+
+            <div id="tujuan" class="tab-content active">
+                <h2>Tujuan Pembelajaran</h2>
+                <p>Setelah mengeksplorasi model virtual 3D sel elektrolisis ini, siswa diharapkan mampu:</p>
+                <ul>
+                    <li>Mengidentifikasi komponen penyusun sel elektrolisis makro.</li>
+                    <li>Menyusun persamaan reaksi reduksi di katoda dan oksidasi di anoda secara mikro.</li>
+                    <li>Menganalisis arah pergerakan ion kation/anion serta arah aliran elektron bebas dalam sirkuit kabel.</li>
+                </ul>
+                <p style="margin-top:20px; color:#2a5298; font-style:italic;">💡 Gunakan kursor atau layar sentuh pada panel simulasi sebelah kanan untuk memutar, memperbesar (zoom), dan berinteraksi langsung dengan objek.</p>
+            </div>
+
+            <div id="teori" class="tab-content">
+                <h2>Teori Sel Elektrolisis</h2>
+                <p>Sel elektrolisis memanfaatkan energi arus searah (DC) untuk memaksa terjadinya reaksi pemecahan senyawa kimia non-spontan.</p>
+                <p><strong>Prinsip Elektroda:</strong></p>
+                <ul>
+                    <li><strong>Katoda (Kutub -):</strong> Mengalami reduksi (penangkapan elektron oleh kation logam).</li>
+                    <li><strong>Anoda (Kutub +):</strong> Mengalami oksidasi (pelepasan elektron oleh anion sisa asam).</li>
+                </ul>
+                <p><strong>Reaksi Larutan CuCl₂ (Inert):</strong></p>
+                <div class="formula">Katoda (-): Cu²⁺(aq) + 2e⁻ → Cu(s)</div>
+                <div class="formula">Anoda (+): 2Cl⁻(aq) → Cl₂(g) + 2e⁻</div>
+            </div>
+
+            <div id="prosedur" class="tab-content">
+                <h2>Prosedur Eksplorasi</h2>
+                <ol>
+                    <li>Amati struktur makro sel pada canvas kanan: Baterai, Kabel Penghubung, Elektroda Karbon, dan Gelas Beaker.</li>
+                    <li>Perhatikan pergerakan bola ion biru (Cu²⁺) menuju Katoda dan bola ion hijau (Cl⁻) menuju Anoda.</li>
+                    <li>Lihat arah anak panah di kabel untuk melacak aliran elektron dari kutub positif menuju kutub negatif.</li>
+                    <li>Klik langsung pada penanda informasi (teks pop-up) di Assemblr untuk memvalidasi hasil endapan logam serta pembentukan gelembung gas.</li>
+                </ol>
+            </div>
+
+            <div id="evaluasi" class="tab-content">
+                <h2>Evaluasi Pemahaman</h2>
+                <p><strong>Soal:</strong> Pada proses elektrolisis larutan tembaga(II) klorida (CuCl₂) di samping, apakah zat produk yang dihasilkan pada kutub negatif (katoda) sel?</p>
+                
+                <label class="quiz-option">
+                    <input type="radio" name="quiz" value="A"> A. Gas Oksigen (O₂)
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="quiz" value="B"> B. Gas Hidrogen (H₂)
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="quiz" value="C"> C. Gas Klorin (Cl₂)
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="quiz" value="D"> D. Endapan Logam Tembaga (Cu)
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="quiz" value="E"> E. Ion Hidroksida (OH⁻)
+                </label>
+
+                <button class="btn-check" onclick="checkAnswer()">Periksa Jawaban</button>
+                <div id="quiz-feedback" class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="view-container">
+            <div class="view-header">
+                <span>🌐 Interaktivitas Alat Peraga 3D (Assemblr Edu Embed)</span>
+                <span style="color: #00ffcc; font-weight: bold;">● LIVE RENDER</span>
+            </div>
+            <div class="iframe-wrapper">
+                <iframe src="https://asblr.com/IEHXf2" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, navbtn;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            navbtn = document.getElementsByClassName("nav-btn");
+            for (i = 0; i < navbtn.length; i++) {
+                navbtn[i].classList.remove("active");
+            }
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function checkAnswer() {
+            var selected = document.querySelector('input[name="quiz"]:checked');
+            var feedback = document.getElementById("quiz-feedback");
+            
+            if (!selected) {
+                feedback.className = "feedback error";
+                feedback.innerHTML = "Silakan tentukan pilihan Anda terlebih dahulu!";
+                feedback.style.display = "block";
+                return;
+            }
+
+            if (selected.value === "D") {
+                feedback.className = "feedback success";
+                feedback.innerHTML = "🎉 Benar Sempurna! Di Katoda (kutub negatif), kation Cu²⁺ menangkap elektron dan mengendap menjadi logam tembaga murni (Cu).";
+            } else {
+                feedback.className = "feedback error";
+                feedback.innerHTML = "❌ Jawaban kurang tepat. Petunjuk: Kation Cu²⁺ memiliki potensial reduksi lebih besar dibanding air, sehingga ia mengendap langsung di katoda.";
+            }
+            feedback.style.display = "block";
+        }
+    </script>
+</body>
+</html>
